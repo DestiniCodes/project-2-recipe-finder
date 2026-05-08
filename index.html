@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feast — Discover Recipes</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <i class="fas fa-utensils"></i>
+        <span>Feast</span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="search">Discover</button>
+        <button class="nav-tab" data-tab="favorites">
+          Favorites <span class="fav-count" id="fav-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  
+  <section class="hero">
+    <div class="container">
+      <p class="hero-tag">Discover · Cook · Devour</p>
+      <h1 class="hero-title">Discover recipes<br/><em>worth making.</em></h1>
+      <p class="hero-sub">Search thousands of recipes from cuisines all around the world.</p>
+
+      <div class="search-box">
+        <div class="search-type-tabs">
+          <button class="search-type active" data-type="name">By Name</button>
+          <button class="search-type" data-type="ingredient">By Ingredient</button>
+          <button class="search-type" data-type="cuisine">By Cuisine</button>
+        </div>
+        <div class="search-input-row">
+          <input type="text" id="search-input" placeholder="Search recipes..." />
+          <button id="search-btn"><i class="fas fa-search"></i> Search</button>
+        </div>
+      </div>
+
+      <div class="category-chips">
+        <span class="chip-label">Browse:</span>
+        <button class="chip" data-category="Chicken">🍗 Chicken</button>
+        <button class="chip" data-category="Beef">🥩 Beef</button>
+        <button class="chip" data-category="Seafood">🦐 Seafood</button>
+        <button class="chip" data-category="Lamb">🐑 Lamb</button>
+        <button class="chip" data-category="Vegetarian">🥗 Vegetarian</button>
+        <button class="chip" data-category="Vegan">🌿 Vegan</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <main class="main-content">
+    <div class="container">
+
+      
+      <div id="search-view">
+        <div class="results-header" id="results-header" style="display:none;">
+          <h2 id="results-title">Results</h2>
+          <p id="results-count"></p>
+        </div>
+        <div id="loading" class="loading" style="display:none;">
+          <div class="spinner"></div>
+          <p>Finding recipes...</p>
+        </div>
+        <div id="error-msg" class="error-msg" style="display:none;"></div>
+        <div class="recipe-grid" id="recipe-grid"></div>
+        <div id="empty-state" class="empty-state">
+          <i class="fas fa-utensils"></i>
+          <h3>What sounds good tonight?</h3>
+          <p>Search by name, ingredient, or browse a category above.</p>
+        </div>
+      </div>
+
+      
+      <div id="favorites-view" style="display:none;">
+        <div class="results-header">
+          <h2>Your Saved Recipes</h2>
+        </div>
+        <div class="recipe-grid" id="favorites-grid"></div>
+        <div id="no-favorites" class="empty-state">
+          <i class="fas fa-heart"></i>
+          <h3>No favorites yet</h3>
+          <p>Hit the heart on any recipe to save it here.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- RECIPE MODAL -->
+  <div id="modal-overlay" class="modal-overlay" style="display:none;">
+    <div class="modal">
+      <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="logo logo-sm">
+        <i class="fas fa-utensils"></i>
+        <span>Feast</span>
+      </div>
+      <p class="footer-note">
+        Recipe data provided by <a href="https://www.themealdb.com" target="_blank">TheMealDB</a>.
+        Nutritional data not available via this API.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
